@@ -20,10 +20,10 @@ class RegistrationSuccessMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(Request $request)
+    public function __construct($data)
     {
-        $this->name = $request->input('name');
-        $this->email = $request->input('email');
+        $this->name = $data['name'];
+        $this->email = $data['email'];
     }
 
     /**

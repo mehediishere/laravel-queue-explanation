@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendMailJob;
 use App\Mail\RegistrationSuccessMail;
 use App\Mail\UserReportMail;
 use App\Models\User;
@@ -28,8 +29,7 @@ class RegisterController extends Controller
             'password' => bcrypt('12345678'),
         ]);
 
-        Mail::to($validated['email'])->send(new RegistrationSuccessMail($request));
-        Mail::to('admin@laravelqueue.com')->send(new UserReportMail());
+        dispatch(new SendMailJob($validated));
 
         // For now, just return success message
         return back()->with('success', 'Registration successful!');
